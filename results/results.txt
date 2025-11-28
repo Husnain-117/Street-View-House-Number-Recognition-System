@@ -1,0 +1,18 @@
+SVHN Digit Classifier - Hackathon Results
+==================================================
+
+Validation Accuracy: 88.20%
+Test Accuracy:       89.22%
+Training Time:       3.7 min
+
+Per-Digit Accuracy:
+  Digit 0: 82.7%
+  Digit 1: 94.5%
+  Digit 2: 91.4%
+  Digit 3: 89.1%
+  Digit 4: 93.0%
+  Digit 5: 90.1%
+  Digit 6: 83.7%
+  Digit 7: 91.0%
+  Digit 8: 73.5%
+  Digit 9: 87.5%

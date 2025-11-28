@@ -1,0 +1,231 @@
+=================================================================
+    STREET IMAGE PREDICTION GUIDE
+=================================================================
+
+TWO WAYS TO PREDICT HOUSE NUMBERS FROM STREET IMAGES:
+
+=================================================================
+METHOD 1: COMMAND LINE (For Single Images)
+=================================================================
+
+USAGE:
+------
+python predict_street_image.py <image_path>
+
+EXAMPLES:
+---------
+# Basic prediction
+python predict_street_image.py house_numbers/house_123.png
+
+# With custom confidence threshold
+python predict_street_image.py my_street_photo.jpg --confidence 0.5
+
+# Custom output path
+python predict_street_image.py photo.jpg --output my_result.png
+
+OPTIONS:
+--------
+--model PATH        Path to trained model (default: results/best_model.pth)
+--confidence NUM    Minimum confidence (default: 0.6)
+--output PATH       Output visualization path
+
+OUTPUT:
+-------
+- Console: Detected house number and confidence
+- Image: Visualization with bounding boxes saved to file
+
+=================================================================
+METHOD 2: WEB DEMO (Interactive, Best for Judges)
+=================================================================
+
+START DEMO:
+-----------
+streamlit run street_demo.py --server.port 8509
+
+THEN:
+-----
+1. Open browser: http://localhost:8509
+2. Upload street image
+3. Click "Detect & Recognize"
+4. See results with bounding boxes
+
+FEATURES:
+---------
+- Interactive confidence threshold adjustment
+- Visual bounding box display
+- Individual digit confidence scores
+- Complete house number extraction
+
+=================================================================
+HOW IT WORKS:
+=================================================================
+
+PIPELINE:
+---------
+1. DETECTION
+   - Sliding window across image
+   - Find regions with digit-like characteristics
+   - Filter by variance and intensity
+
+2. RECOGNITION
+   - Resize each region to 32x32
+   - Run through FastCNN model
+   - Get digit prediction + confidence
+
+3. SEQUENCE
+   - Sort detections left-to-right
+   - Combine digits into house number
+   - Calculate average confidence
+
+4. VISUALIZATION
+   - Draw bounding boxes
+   - Show predicted digits
+   - Display final house number
+
+=================================================================
+TIPS FOR BEST RESULTS:
+=================================================================
+
+IMAGE QUALITY:
+--------------
+✓ Clear, well-lit photos
+✓ House numbers visible and in focus
+✓ Minimal background clutter
+✓ Reasonable resolution (at least 200x200)
+
+CONFIDENCE THRESHOLD:
+--------------------
+- High (0.8-0.9): Very strict, fewer false positives
+- Medium (0.6-0.7): Balanced (recommended)
+- Low (0.4-0.5): More detections, may include errors
+
+IF NO DIGITS DETECTED:
+---------------------
+1. Lower confidence threshold (--confidence 0.4)
+2. Crop image closer to house number
+3. Improve image lighting/quality
+4. Check if numbers are actually visible
+
+=================================================================
+EXAMPLE WORKFLOW FOR JUDGES:
+=================================================================
+
+SCENARIO: Show complete house number recognition
+
+STEP 1: Prepare Test Image
+---------------------------
+- Use images from house_numbers/ folder
+- Or use real street photo
+
+STEP 2: Run Prediction
+-----------------------
+python predict_street_image.py house_numbers/house_123.png
+
+STEP 3: Show Results
+--------------------
+- Display console output (house number detected)
+- Open prediction_result.png (visualization)
+- Explain detection → recognition → sequence pipeline
+
+STEP 4: Interactive Demo
+-------------------------
+streamlit run street_demo.py --server.port 8509
+- Upload same image
+- Show interactive confidence adjustment
+- Demonstrate bounding box visualization
+
+=================================================================
+TECHNICAL DETAILS:
+=================================================================
+
+DETECTION METHOD:
+-----------------
+- Sliding window (32x32, 48x48, 64x64 pixels)
+- Step size: half window size
+- Filters: variance > 20, mean < 200
+
+RECOGNITION:
+------------
+- Model: FastCNN (620K parameters)
+- Input: 32x32 RGB images
+- Output: 10 classes (digits 0-9)
+- Accuracy: 89.22% on single digits
+
+SEQUENCE ASSEMBLY:
+------------------
+- Sort by x-coordinate (left to right)
+- Concatenate predicted digits
+- Average confidence across all digits
+
+=================================================================
+LIMITATIONS & FUTURE WORK:
+=================================================================
+
+CURRENT LIMITATIONS:
+-------------------
+- Simple sliding window (not optimal for all scales)
+- May miss digits at unusual angles
+- Requires reasonable image quality
+- Best for horizontal house numbers
+
+IMPROVEMENTS (Phase 2):
+-----------------------
+- Add YOLO/Faster R-CNN for better detection
+- Handle rotated/angled numbers
+- Multi-scale detection
+- Sequence model (CRNN) for context
+
+=================================================================
+FOR HACKATHON PRESENTATION:
+=================================================================
+
+KEY POINTS TO EMPHASIZE:
+------------------------
+1. "Complete end-to-end pipeline"
+2. "Automatic detection + recognition"
+3. "Works on real street images"
+4. "Visual bounding box feedback"
+5. "Adjustable confidence threshold"
+
+DEMO FLOW:
+----------
+1. Show command line prediction (quick)
+2. Open web demo (interactive)
+3. Upload test image
+4. Adjust confidence slider
+5. Show bounding boxes
+6. Explain pipeline steps
+
+TALKING POINTS:
+---------------
+- "Our system handles full street images"
+- "Automatic digit detection and localization"
+- "89.22% accuracy on individual digits"
+- "Real-time processing with visualization"
+- "Production-ready with interactive demo"
+
+=================================================================
+QUICK COMMANDS:
+=================================================================
+
+# Test with sample image
+python predict_street_image.py house_numbers/house_123.png
+
+# Start interactive demo
+streamlit run street_demo.py --server.port 8509
+
+# View results
+start prediction_result.png
+
+=================================================================
+
+READY TO IMPRESS JUDGES! 🚀
+
+Your system now handles:
+✓ Single digit recognition (89.22%)
+✓ Full street image processing
+✓ Automatic detection
+✓ Complete house number extraction
+✓ Interactive visualization
+
+=================================================================

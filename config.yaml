@@ -1,0 +1,45 @@
+# SVHN Recognition Configuration
+# ================================
+
+# Data settings
+data:
+  dir: "data/raw"
+  batch_size: 128
+  num_workers: 4
+  val_split: 0.1
+  image_size: 32
+
+# Model settings
+model:
+  architecture: "resnet18"  # custom, resnet18, resnet34, efficientnet_b0
+  pretrained: true
+  dropout: 0.5
+  num_classes: 10
+
+# Training settings
+training:
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adamw"  # adam, adamw, sgd
+  scheduler: "cosine"  # cosine, step, plateau
+  label_smoothing: 0.1
+  early_stopping_patience: 10
+
+# Augmentation settings
+augmentation:
+  level: "medium"  # light, medium, heavy
+  use_mixup: false
+  use_cutmix: false
+
+# Hardware settings
+hardware:
+  device: "cuda"
+  use_amp: true  # Automatic Mixed Precision
+
+# Output settings
+output:
+  checkpoint_dir: "results"
+  log_dir: "runs"
+  report_dir: "reports"
+  experiment_name: "svhn_classifier"
